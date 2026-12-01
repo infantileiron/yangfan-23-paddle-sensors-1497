@@ -17,3 +17,10 @@ class Stage(str, Enum):
 class Decision(str, Enum):
     APPROVE = "approve"
     HOLD = "hold"
+
+
+class ForecastStage(str, Enum):
+    RECEIVED = "received"
+    RUNNING = "running"
+    SEALED = "sealed"
+    FAILED = "failed"

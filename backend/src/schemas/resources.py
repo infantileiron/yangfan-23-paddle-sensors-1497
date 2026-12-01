@@ -35,5 +35,24 @@ def review_view(review):
     }
 
 
+def forecast_view(order, include_result=False):
+    item = {
+        "id": order.id, "order_no": order.order_no, "run_id": order.run_id,
+        "label": order.label, "channels": order.channels, "status": order.status,
+        "checksum": order.checksum, "actor": order.actor, "error": order.error,
+        "created_at": utc(order.created_at), "finished_at": utc(order.finished_at),
+    }
+    if include_result:
+        item["result"] = order.result
+    return item
+
+
+def actual_view(row):
+    return {
+        "sample_id": row.sample_id, "laser_flex": row.laser_flex,
+        "actor": row.actor, "created_at": utc(row.created_at),
+    }
+
+
 def audit_view(event):
     return {"actor": event.actor, "action": event.action, "subject": event.subject, "created_at": utc(event.created_at)}
